@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Mini Morning Brief API",
+    "description": "Watchlist CRUD and daily brief endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "watchlistId",
+      "value": "1"
+    },
+    {
+      "key": "briefDate",
+      "value": "2025-03-08"
+    }
+  ],
+  "item": [
+    {
+    "name": "Instruments",
+    "item": [
+        {
+        "name": "List instruments",
+        "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/instruments"
+        }
+        }
+    ]
+    },
+    {
+      "name": "Watchlists",
+      "item": [
+        {
+          "name": "Create watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Morning\",\n  \"description\": \"Daily briefing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/watchlist"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.id !== undefined) pm.collectionVariables.set('watchlistId', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List watchlists",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/watchlist"
+          }
+        },
+        {
+          "name": "Get watchlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/watchlist/{{watchlistId}}"
+          }
+        },
+        {
+          "name": "Replace watchlist instruments",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrumentIds\": [1, 2]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/watchlist/{{watchlistId}}/instruments"
+          }
+        },
+        {
+          "name": "Update watchlist",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated morning\",\n  \"description\": \"Updated daily briefing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/watchlist/{{watchlistId}}"
+          }
+        },
+        {
+          "name": "Delete watchlist",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/watchlist/{{watchlistId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brief",
+      "item": [
+        {
+          "name": "Get brief by date",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/brief?date={{briefDate}}&watchlistId={{watchlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brief"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "{{briefDate}}"
+                },
+                {
+                  "key": "watchlistId",
+                  "value": "{{watchlistId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
